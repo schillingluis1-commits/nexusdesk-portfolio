@@ -1,0 +1,53 @@
+# NexusDesk's public web server. NEXUSDESK_DOMAIN comes from deploy/.env.
+# For a real domain Caddy gets a free Let's Encrypt certificate and renews it; for "localhost" it uses its own
+# local certificate authority (the browser warns, which is expected for a local test).
+{
+	# Nothing needs to reconfigure Caddy while it runs: switch its admin API off.
+	admin off
+}
+
+{$NEXUSDESK_DOMAIN} {
+	encode zstd gzip
+
+	# Safety rules for browsers, on every response.
+	header {
+		# Only ever talk to this site over HTTPS (one year). Turned on once HTTPS works, which Caddy guarantees.
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Other sites may not show NexusDesk in a frame (clickjacking); NexusDesk itself may (the invoice PDF).
+		X-Frame-Options "SAMEORIGIN"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		-Server
+	}
+
+	# The API and its health checks. Caddy adds X-Forwarded-For/-Proto, which the API trusts from this network only.
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+	handle /health/* {
+		reverse_proxy api:8080
+	}
+
+	# The Angular app. Unknown paths (e.g. /customers/42 after a reload) get index.html: the app routes itself.
+	handle {
+		root * /srv
+		# Content Security Policy: the page may only load code, styles and data from NexusDesk itself.
+		# 'unsafe-inline' for styles: Angular adds component styles as <style> elements.
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+		# File names with a content hash (main-AB12CD34.js) never change: cache them for a year.
+		# index.html must always be fresh, or browsers keep loading an old version after an update.
+		@hashed path_regexp \-[0-9A-Z]{8}\.(js|css)$
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		header /index.html Cache-Control "no-cache"
+
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

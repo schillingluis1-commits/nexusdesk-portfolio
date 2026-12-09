@@ -1,0 +1,28 @@
+# Local development infrastructure.
+# Usage:  cp .env.example .env  &&  docker compose up -d
+name: nexusdesk
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nexusdesk}
+      POSTGRES_USER: ${POSTGRES_USER:-nexusdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      # Password of nexusdesk_app, the restricted login the API uses (created by docker/postgres/init/02-app-role.sh).
+      NEXUSDESK_APP_PASSWORD: ${NEXUSDESK_APP_PASSWORD:?Set NEXUSDESK_APP_PASSWORD in .env}
+    ports:
+      # Bound to localhost only – never expose the dev database on the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:

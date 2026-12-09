@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\backend\Modules\Billing\NexusDesk.Billing.Core\NexusDesk.Billing.Core.csproj" />
+  </ItemGroup>
+
+</Project>

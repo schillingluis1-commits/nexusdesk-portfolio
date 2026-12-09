@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Audit module: owns the audit log table (schema "audit") and serves it to owners and admins.
+    Entries are written by the other modules (NexusDesk.Persistence's AuditInterceptor) in their own transactions.
+    No Core project: the log has no business rules, it is written once and only read here.
+  -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\NexusDesk.Http\NexusDesk.Http.csproj" />
+    <ProjectReference Include="..\..\..\NexusDesk.Persistence\NexusDesk.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NexusDesk.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

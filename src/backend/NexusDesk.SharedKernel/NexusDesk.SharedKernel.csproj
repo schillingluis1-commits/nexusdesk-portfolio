@@ -1,0 +1,9 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Shared domain building blocks used by every module.
+    Must stay free of infrastructure: no ASP.NET Core, EF Core or Npgsql references
+    (enforced by NexusDesk.ArchitectureTests).
+  -->
+
+</Project>

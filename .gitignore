@@ -1,0 +1,61 @@
+# NexusDesk – root ignore rules.
+# The frontend keeps its own src/frontend/.gitignore (Angular CLI defaults).
+
+# ---- Secrets & local environment -------------------------------------------
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+appsettings.*.local.json
+secrets.json
+
+# ---- .NET -------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userprefs
+.vs/
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+*.coverage
+*.nupkg
+*.snupkg
+
+# ---- Node / Angular ---------------------------------------------------------
+node_modules/
+dist/
+out-tsc/
+.angular/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---- Playwright -------------------------------------------------------------
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# ---- IDEs -------------------------------------------------------------------
+.idea/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# ---- OS ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+
+# ---- Production (deploy/) ----------------------------------------------------
+deploy/backups/

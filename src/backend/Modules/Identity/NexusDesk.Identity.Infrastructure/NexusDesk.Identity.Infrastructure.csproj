@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Identity module adapters: EF Core persistence, ASP.NET Core Identity, cookie sessions, HTTP endpoints. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NexusDesk.Identity.Contracts\NexusDesk.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\NexusDesk.Identity.Core\NexusDesk.Identity.Core.csproj" />
+    <ProjectReference Include="..\..\..\NexusDesk.Http\NexusDesk.Http.csproj" />
+    <ProjectReference Include="..\..\..\NexusDesk.Persistence\NexusDesk.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

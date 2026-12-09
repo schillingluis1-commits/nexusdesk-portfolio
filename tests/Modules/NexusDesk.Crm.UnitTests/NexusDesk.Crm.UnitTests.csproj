@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\backend\Modules\Crm\NexusDesk.Crm.Core\NexusDesk.Crm.Core.csproj" />
+  </ItemGroup>
+
+</Project>

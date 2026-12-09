@@ -1,0 +1,82 @@
+import { Invoice, InvoiceLine } from '../../core/api/api.types';
+
+/** Sample line for specs: 2 hours at 100 EUR, 19 % VAT. */
+export const LINE: InvoiceLine = {
+  id: 'l1',
+  position: 1,
+  productId: null,
+  description: 'Consulting',
+  quantity: 2,
+  unit: 'HUR',
+  unitPrice: 100,
+  taxRate: 19,
+  netAmount: 200,
+};
+
+/** Sample draft for specs, with one line. */
+export const DRAFT: Invoice = {
+  id: 'i1',
+  kind: 'Invoice',
+  number: null,
+  status: 'Draft',
+  currency: 'EUR',
+  customerId: 'c1',
+  recipient: {
+    customerNumber: 'K-00001',
+    name: 'Acme GmbH',
+    vatId: null,
+    street: 'Hauptstraße 1',
+    postalCode: '10115',
+    city: 'Berlin',
+    country: 'DE',
+    email: 'billing@acme.example',
+  },
+  issuer: null,
+  issueDate: null,
+  serviceDate: '2026-12-01',
+  serviceEndDate: null,
+  paymentTermDays: 14,
+  dueDate: null,
+  notes: null,
+  lines: [LINE],
+  vatTreatment: 'Standard',
+  language: 'de',
+  buyerReference: null,
+  taxes: [{ category: 'S', rate: 19, net: 200, tax: 38 }],
+  totalNet: 200,
+  totalTax: 38,
+  totalGross: 238,
+  amountPaid: 0,
+  amountDue: 238,
+  payments: [],
+  cancelsInvoice: null,
+  cancelledBy: null,
+  createdAt: '2026-12-08T10:00:00Z',
+  updatedAt: '2026-12-08T10:00:00Z',
+  version: 3,
+};
+
+/** The sample draft after it was issued. */
+export const ISSUED: Invoice = {
+  ...DRAFT,
+  number: 'RE-2026-00001',
+  status: 'Issued',
+  issuer: {
+    name: 'Muster GmbH',
+    street: 'Lindenweg 2',
+    postalCode: '80331',
+    city: 'München',
+    country: 'DE',
+    vatId: 'DE123456789',
+    taxNumber: null,
+    email: null,
+    phone: null,
+    iban: 'DE89370400440532013000',
+    bic: null,
+    bankName: null,
+    smallBusiness: false,
+  },
+  issueDate: '2026-12-08',
+  dueDate: '2026-12-22',
+  version: 4,
+};

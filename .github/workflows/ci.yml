@@ -1,0 +1,179 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (build & test)
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', '**/*.csproj') }}
+
+      - run: dotnet restore
+      - run: dotnet build --no-restore --configuration Release
+      # Integration tests start PostgreSQL via Testcontainers (Docker is available on ubuntu runners).
+      - run: dotnet test --no-build --configuration Release
+
+      # Debug builds regenerate the OpenAPI document the frontend's types are generated from.
+      # Fails when an API change was committed without the updated document.
+      - name: OpenAPI document is up to date
+        run: |
+          dotnet build src/backend/NexusDesk.Api --no-restore
+          git diff --exit-code -- src/frontend/openapi \
+            || { echo "::error::Run 'dotnet build src/backend/NexusDesk.Api' and commit src/frontend/openapi."; exit 1; }
+
+  frontend:
+    name: Frontend (build & test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Generated API types are up to date
+        run: |
+          npm run generate:api
+          git diff --exit-code -- src/app/core/api \
+            || { echo "::error::Run 'npm run generate:api' in src/frontend and commit the result."; exit 1; }
+
+      - run: npm run build
+      - run: npx ng test --watch=false
+
+  deploy:
+    name: Production stack (smoke test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy
+    steps:
+      - uses: actions/checkout@v4
+
+      # The README's "Try it" command: creates deploy/.env with random passwords, builds both images, starts the
+      # stack exactly as on a server (at https://localhost) and loads the demo data.
+      - run: ./demo-up.sh
+
+      # HTTPS, security headers, sign-up, sessions across restarts, backup and restore.
+      - run: ./smoke-test.sh
+
+      # The browser tests, this time through Caddy, HTTPS and the Content Security Policy.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - run: npm ci
+        working-directory: tests/e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: tests/e2e
+      - run: npx playwright test
+        working-directory: tests/e2e
+        env:
+          CI: true
+          E2E_BASE_URL: https://localhost
+
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200
+
+  e2e:
+    name: End-to-end (Playwright)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: nexusdesk
+          POSTGRES_USER: nexusdesk
+          # Throwaway database that only lives for this job; not a secret.
+          POSTGRES_PASSWORD: e2e-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nexusdesk -d nexusdesk"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      CI: true
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      # The API runs in Development and reads these instead of user-secrets: it migrates as the owner (nexusdesk)
+      # and serves requests as the restricted role nexusdesk_app, created in the first step below.
+      ConnectionStrings__PostgresMigrations: Host=localhost;Port=5432;Database=nexusdesk;Username=nexusdesk;Password=e2e-only
+      ConnectionStrings__Postgres: Host=localhost;Port=5432;Database=nexusdesk;Username=nexusdesk_app;Password=e2e-only
+    steps:
+      - uses: actions/checkout@v4
+
+      # What docker/postgres/init/02-app-role.sh does locally: the API's own, restricted login.
+      - name: Create the API's database login
+        run: psql -c "CREATE ROLE nexusdesk_app LOGIN PASSWORD 'e2e-only'"
+        env:
+          PGHOST: localhost
+          PGUSER: nexusdesk
+          PGPASSWORD: e2e-only
+          PGDATABASE: nexusdesk
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            src/frontend/package-lock.json
+            tests/e2e/package-lock.json
+
+      - run: npm ci
+        working-directory: src/frontend
+      - run: npm ci
+        working-directory: tests/e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: tests/e2e
+
+      # Build up front so Playwright's "dotnet run" starts quickly.
+      - run: dotnet build src/backend/NexusDesk.Api
+
+      - run: npx playwright test
+        working-directory: tests/e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            tests/e2e/playwright-report
+            tests/e2e/test-results
+          retention-days: 7

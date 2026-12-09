@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    What other modules may know about Identity: plain records and query interfaces, no dependencies.
+    Implemented in NexusDesk.Identity.Infrastructure.
+  -->
+
+</Project>

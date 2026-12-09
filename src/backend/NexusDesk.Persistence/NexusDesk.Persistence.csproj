@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    EF Core building blocks shared by every module's Infrastructure project:
+    the database session of a request (tenant for row-level security), the audit log writer and the
+    migration runner. Never referenced by a module's Core project.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NexusDesk.SharedKernel\NexusDesk.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

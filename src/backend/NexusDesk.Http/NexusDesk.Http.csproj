@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    HTTP building blocks shared by the API host and every module's endpoints:
+    Result -> Problem Details mapping, anti-forgery (CSRF) handling, rate-limit policy names,
+    ETags and list conventions (paging, search, status filter).
+    Never referenced by a module's Core project.
+  -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NexusDesk.SharedKernel\NexusDesk.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

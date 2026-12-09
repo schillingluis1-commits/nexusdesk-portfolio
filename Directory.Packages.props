@@ -1,0 +1,47 @@
+<Project>
+  <!--
+    Central Package Management: every NuGet version is declared here, once.
+    Projects reference packages without a Version attribute.
+    Each new package needs a justification (see CLAUDE.md) - keep the comment next to it.
+    Microsoft/Npgsql packages stay on the 10.x line to match the .NET 10 LTS runtime.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Label="Runtime">
+    <!-- OpenAPI document generation (Microsoft, first-party). -->
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <!-- Writes the OpenAPI document to a file at build time; the frontend generates its API types from it (D12). -->
+    <PackageVersion Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.15" />
+    <!-- PostgreSQL driver; shared data source for health checks and all DbContexts. -->
+    <PackageVersion Include="Npgsql" Version="10.0.4" />
+    <!-- ORM chosen in the architecture; PostgreSQL provider by the Npgsql team. -->
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <!-- First-party: password hashing, lockout, security stamps on top of EF Core (Phase 2 auth decision). -->
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
+    <!--
+      snake_case table/column names, the PostgreSQL convention. Without it every hand-written SQL query
+      needs quoted PascalCase identifiers. Maintained in the EF Core ecosystem (efcore org).
+    -->
+    <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" />
+    <!--
+      PDF invoices (Phase 6a): layout engine with PDF/A-3b output and file attachments, which ZUGFeRD needs
+      (the e-invoice XML travels inside the PDF). .NET has no PDF support of its own. Community license: free while
+      the organization's annual gross revenue is under USD 1M (accepted 2026-12-09); see docs/architecture.md.
+    -->
+    <PackageVersion Include="QuestPDF" Version="2026.9.2" />
+    <!-- Design-time only (PrivateAssets=all): needed by `dotnet ef migrations`. Not shipped. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Testing">
+    <!-- Test framework; runs on Microsoft.Testing.Platform (opted in via global.json). -->
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <!-- In-memory test server for API integration tests (Microsoft, first-party). -->
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+    <!-- Real PostgreSQL in Docker for integration tests; in-memory providers hide real SQL behaviour. -->
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
+  </ItemGroup>
+</Project>

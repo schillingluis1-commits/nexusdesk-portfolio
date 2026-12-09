@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Billing module adapters: EF Core persistence and HTTP endpoints. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="QuestPDF" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NexusDesk.Billing.Core\NexusDesk.Billing.Core.csproj" />
+    <ProjectReference Include="..\..\..\NexusDesk.Http\NexusDesk.Http.csproj" />
+    <ProjectReference Include="..\..\..\NexusDesk.Persistence\NexusDesk.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NexusDesk.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

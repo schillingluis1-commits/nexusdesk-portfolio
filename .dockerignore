@@ -1,0 +1,15 @@
+# Keep the Docker build context small and free of secrets.
+.git
+.github
+.vscode
+.idea
+.env
+.env.*
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/TestResults
+docs
+tests

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Billing domain and use cases. No EF Core / ASP.NET Core references (architecture tests).
+    Reads customers, products and the company only through the other modules' Contracts.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\NexusDesk.SharedKernel\NexusDesk.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Identity\NexusDesk.Identity.Contracts\NexusDesk.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\..\Crm\NexusDesk.Crm.Contracts\NexusDesk.Crm.Contracts.csproj" />
+    <ProjectReference Include="..\..\Catalog\NexusDesk.Catalog.Contracts\NexusDesk.Catalog.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NexusDesk.Billing.UnitTests" />
+  </ItemGroup>
+
+</Project>

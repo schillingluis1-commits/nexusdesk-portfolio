@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- CRM domain and use cases. No EF Core / ASP.NET Core references (architecture tests). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\NexusDesk.SharedKernel\NexusDesk.SharedKernel.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NexusDesk.Crm.UnitTests" />
+  </ItemGroup>
+
+</Project>

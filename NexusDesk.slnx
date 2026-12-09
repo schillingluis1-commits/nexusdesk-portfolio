@@ -1,0 +1,44 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/backend/NexusDesk.Http/NexusDesk.Http.csproj" />
+  </Folder>
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/NexusDesk.Api/NexusDesk.Api.csproj" />
+    <Project Path="src/backend/NexusDesk.Persistence/NexusDesk.Persistence.csproj" />
+    <Project Path="src/backend/NexusDesk.SharedKernel/NexusDesk.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Audit/">
+    <Project Path="src/backend/Modules/Audit/NexusDesk.Audit.Infrastructure/NexusDesk.Audit.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Billing/">
+    <Project Path="src/backend/Modules/Billing/NexusDesk.Billing.Core/NexusDesk.Billing.Core.csproj" />
+    <Project Path="src/backend/Modules/Billing/NexusDesk.Billing.Infrastructure/NexusDesk.Billing.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/backend/Modules/Catalog/NexusDesk.Catalog.Contracts/NexusDesk.Catalog.Contracts.csproj" />
+    <Project Path="src/backend/Modules/Catalog/NexusDesk.Catalog.Core/NexusDesk.Catalog.Core.csproj" />
+    <Project Path="src/backend/Modules/Catalog/NexusDesk.Catalog.Infrastructure/NexusDesk.Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Crm/">
+    <Project Path="src/backend/Modules/Crm/NexusDesk.Crm.Contracts/NexusDesk.Crm.Contracts.csproj" />
+    <Project Path="src/backend/Modules/Crm/NexusDesk.Crm.Core/NexusDesk.Crm.Core.csproj" />
+    <Project Path="src/backend/Modules/Crm/NexusDesk.Crm.Infrastructure/NexusDesk.Crm.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/backend/Modules/Identity/NexusDesk.Identity.Contracts/NexusDesk.Identity.Contracts.csproj" />
+    <Project Path="src/backend/Modules/Identity/NexusDesk.Identity.Core/NexusDesk.Identity.Core.csproj" />
+    <Project Path="src/backend/Modules/Identity/NexusDesk.Identity.Infrastructure/NexusDesk.Identity.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NexusDesk.ArchitectureTests/NexusDesk.ArchitectureTests.csproj" />
+    <Project Path="tests/NexusDesk.IntegrationTests/NexusDesk.IntegrationTests.csproj" />
+    <Project Path="tests/NexusDesk.SharedKernel.UnitTests/NexusDesk.SharedKernel.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Modules/">
+    <Project Path="tests/Modules/NexusDesk.Billing.UnitTests/NexusDesk.Billing.UnitTests.csproj" />
+    <Project Path="tests/Modules/NexusDesk.Catalog.UnitTests/NexusDesk.Catalog.UnitTests.csproj" />
+    <Project Path="tests/Modules/NexusDesk.Crm.UnitTests/NexusDesk.Crm.UnitTests.csproj" />
+    <Project Path="tests/Modules/NexusDesk.Identity.UnitTests/NexusDesk.Identity.UnitTests.csproj" />
+  </Folder>
+</Solution>

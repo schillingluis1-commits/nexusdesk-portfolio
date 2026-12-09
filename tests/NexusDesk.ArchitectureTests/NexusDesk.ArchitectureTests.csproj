@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Enforces dependency rules between assemblies via reflection (no extra package).
+    Type-level rules inside a module (Domain must not use Application) will be added
+    together with the first module; a library like ArchUnitNET is justified only then.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\backend\NexusDesk.Api\NexusDesk.Api.csproj" />
+    <ProjectReference Include="..\..\src\backend\NexusDesk.SharedKernel\NexusDesk.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "name": "nexusdesk-e2e",
+  "private": true,
+  "description": "End-to-end tests: a real browser against the real frontend, API and PostgreSQL.",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "typescript": "~5.9.2"
+  }
+}
